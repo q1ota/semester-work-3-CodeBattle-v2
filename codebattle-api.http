@@ -1,0 +1,75 @@
+### CodeBattle REST API — тесты через IDEA HTTP Client
+### Запускать после старта приложения на http://localhost:8080
+
+### 1. Таблица лидеров (топ-10 по рейтингу)
+GET http://localhost:8080/api/leaderboard
+Accept: application/json
+
+###
+
+### 2. Список всех задач с тест-кейсами
+GET http://localhost:8080/api/tasks
+Accept: application/json
+
+###
+
+### 3. Задача по ID
+GET http://localhost:8080/api/tasks/1
+Accept: application/json
+
+###
+
+### 4. Поиск задач через CriteriaBuilder (по сложности)
+GET http://localhost:8080/api/tasks/search?difficulty=EASY
+Accept: application/json
+
+###
+
+### 5. Поиск задач по названию и сложности
+GET http://localhost:8080/api/tasks/search?difficulty=MEDIUM&title=сумм
+Accept: application/json
+
+###
+
+### 6. Предложения задач с Codeforces (EASY ~800-1200 рейтинга)
+GET http://localhost:8080/api/codeforces/problems?difficulty=EASY
+Accept: application/json
+
+###
+
+### 7. Предложения задач с Codeforces (HARD ~1900+ рейтинга)
+GET http://localhost:8080/api/codeforces/problems?difficulty=HARD
+Accept: application/json
+
+###
+
+### 8. Запуск кода (требуется сессия — предварительно войти через браузер)
+POST http://localhost:8080/submissions/run
+Content-Type: application/json
+Accept: application/json
+
+{
+  "matchId": 1,
+  "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, CodeBattle!\");\n    }\n}",
+  "language": "JAVA"
+}
+
+###
+
+### 9. Отправка решения (требуется сессия)
+POST http://localhost:8080/submissions/submit
+Content-Type: application/json
+Accept: application/json
+
+{
+  "matchId": 1,
+  "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt(), b = sc.nextInt();\n        System.out.println(a + b);\n    }\n}",
+  "language": "JAVA"
+}
+
+###
+
+### 10. Swagger UI (открыть в браузере)
+GET http://localhost:8080/swagger-ui/index.html
+
+###

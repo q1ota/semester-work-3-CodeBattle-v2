@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Присоединение к сессии - CodeBattle</title>
+    <meta name="description" content="Платформа для соревнований по программированию кто быстрее решит задачу">
+    <link rel="stylesheet" th:href="@{/css/head.css}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#212121",
+                        secondary: "#333333",
+                        accent: "#6464ff"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-primary text-white font-mono tracking-wider">
+<div class="min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="max-w-md w-full space-y-6">
+        <!-- Заголовок -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold mb-4">Присоединиться к сессии</h1>
+            <p class="text-lg text-gray-300">Введите токен сессии для присоединения</p>
+        </div>
+
+        <form th:action="@{/lobby/join}" method="POST" class="space-y-6">
+            <!-- Поле для ввода токена -->
+            <div class="control block-cube block-input">
+                <input name="inviteCode" placeholder="Введите токен сессии" type="text" required
+                       class="w-full px-4 py-3 bg-transparent text-white outline-none text-center tracking-widest uppercase"
+                       maxlength="16" title="Токен для присоединения к сессии">
+                <div class="bg-top"><div class="bg-inner"></div></div>
+                <div class="bg-right"><div class="bg-inner"></div></div>
+                <div class="bg"><div class="bg-inner"></div></div>
+            </div>
+
+            <!-- Кнопки -->
+            <div class="flex gap-4 mt-6">
+                <button type="submit" name="action" value="join" class="btn block-cube block-cube-hover flex-1">
+                    <div class="bg-top"><div class="bg-inner"></div></div>
+                    <div class="bg-right"><div class="bg-inner"></div></div>
+                    <div class="bg"><div class="bg-inner"></div></div>
+                    <div class="text py-3">Присоединиться</div>
+                </button>
+            </div>
+        </form>
+
+        <!-- Отдельная форма для кнопки "Назад" -->
+        <form th:action="@{/dashboard}" method="get" class="flex flex-1 mt-4">
+            <button type="submit" class="btn block-cube block-cube-hover w-full">
+                <div class="bg-top"><div class="bg-inner"></div></div>
+                <div class="bg-right"><div class="bg-inner"></div></div>
+                <div class="bg"><div class="bg-inner"></div></div>
+                <div class="text py-3">Назад</div>
+            </button>
+        </form>
+
+        <!-- Дополнительная информация -->
+        <div class="text-center mt-8 text-gray-400">
+            <p class="text-sm">Токен сессии состоит из символов (буквы и цифры)</p>
+            <p class="text-sm mt-2">Пример: A1B2C3D4</p>
+        </div>
+
+        <div th:if="${error}" class="mt-4 text-red-400" th:text="${error}"></div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const tokenInput = document.querySelector('input[name="inviteCode"]');
+
+        tokenInput.addEventListener('input', function() {
+            this.value = this.value.replace(/\s/g, '').toUpperCase();
+        });
+
+        tokenInput.addEventListener('keypress', function(e) {
+            const char = String.fromCharCode(e.keyCode || e.which);
+            if (!/^[A-Za-z0-9]$/.test(char)) {
+                e.preventDefault();
+            }
+        });
+    });
+</script>
+
+<style>
+    input[name="inviteCode"] {
+        letter-spacing: 0.2em;
+        font-size: 1.1em;
+        font-weight: 600;
+    }
+    .btn {
+        transition: all 0.2s ease-in-out;
+    }
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+</style>
+</body>
+</html>

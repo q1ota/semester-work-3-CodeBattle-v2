@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: common('Лобби')}"></head>
+<body class="min-h-screen bg-primary text-white font-mono tracking-wider">
+<div class="min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="max-w-4xl w-full space-y-8">
+
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold mb-2">Лобби</h1>
+            <p class="text-gray-300">Ожидание начала соревнования</p>
+        </div>
+
+        <!-- Информация о лобби -->
+        <div class="control block-cube block-panel p-6">
+            <div class="bg-top"><div class="bg-inner"></div></div>
+            <div class="bg-right"><div class="bg-inner"></div></div>
+            <div class="bg"><div class="bg-inner"></div></div>
+            <div class="text">
+                <h2 class="text-2xl text-center mb-4">Информация о сессии</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="text-center">
+                        <div class="text-sm text-gray-400">Задача</div>
+                        <div class="text-lg font-bold" th:text="${taskTitle}">—</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-sm text-gray-400">Длительность</div>
+                        <div class="text-lg font-bold" th:text="${durationMinutes} + ' мин.'">—</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-sm text-gray-400">Статус</div>
+                        <div class="text-lg font-bold">
+                            <span th:switch="${lobby.status.name()}">
+                                <span th:case="'WAITING'">Ожидание</span>
+                                <span th:case="'STARTED'">Идёт игра</span>
+                                <span th:case="'CANCELLED'">Отменено</span>
+                                <span th:case="*" th:text="${lobby.status}">—</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-sm text-gray-400">Код приглашения</div>
+                        <div class="text-lg font-bold tracking-widest" th:text="${lobby.inviteCode}">—</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Участники -->
+        <div class="control block-cube block-panel p-6">
+            <div class="bg-top"><div class="bg-inner"></div></div>
+            <div class="bg-right"><div class="bg-inner"></div></div>
+            <div class="bg"><div class="bg-inner"></div></div>
+            <div class="text">
+                <h2 class="text-2xl text-center mb-4">Участники</h2>
+                <div id="participants-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div th:each="participant : ${participants}"
+                         class="flex items-center justify-between p-3 bg-secondary rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                                <span class="text-sm font-bold"
+                                      th:text="${participant.user.username.charAt(0)}">?</span>
+                            </div>
+                            <span class="font-medium" th:text="${participant.user.username}">—</span>
+                        </div>
+                        <span th:if="${participant.user.username == ownerUsername}"
+                              class="text-sm px-2 py-1 rounded bg-green-600 text-white">Владелец</span>
+                        <span th:unless="${participant.user.username == ownerUsername}"
+                              class="text-sm px-2 py-1 rounded bg-gray-600 text-gray-300">Участник</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="flex gap-4 mt-8">
+            <form th:if="${isOwner}" th:action="@{/match/start}" method="post" class="flex-1">
+                <input type="hidden" name="lobbyId" th:value="${lobby.id}">
+                <button type="submit" class="btn block-cube block-cube-hover w-full">
+                    <div class="bg-top"><div class="bg-inner"></div></div>
+                    <div class="bg-right"><div class="bg-inner"></div></div>
+                    <div class="bg"><div class="bg-inner"></div></div>
+                    <div class="text py-3 text-lg">Начать соревнование</div>
+                </button>
+            </form>
+
+            <form th:action="@{/lobby/leave}" method="post" class="flex-1">
+                <input type="hidden" name="lobbyId" th:value="${lobby.id}">
+                <button type="submit" class="btn block-cube block-cube-hover w-full">
+                    <div class="bg-top"><div class="bg-inner"></div></div>
+                    <div class="bg-right"><div class="bg-inner"></div></div>
+                    <div class="bg"><div class="bg-inner"></div></div>
+                    <div class="text py-3 text-lg">Покинуть лобби</div>
+                </button>
+            </form>
+        </div>
+
+        <div class="text-center text-gray-400 mt-8">
+            <p>Код для приглашения: <strong th:text="${lobby.inviteCode}">—</strong></p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+<script th:inline="javascript">
+    const lobbyId = [[${lobby.id}]];
+    const ownerUsername = [[${ownerUsername}]];
+
+    const socket = new SockJS('/ws');
+    const stomp = Stomp.over(socket);
+    stomp.debug = null;
+
+    stomp.connect({}, function() {
+        stomp.subscribe('/topic/lobby/' + lobbyId, function(message) {
+            const data = JSON.parse(message.body);
+
+            if (data.type === 'STARTED' && data.matchId) {
+                window.location = '/match/' + data.matchId + '/arena';
+                return;
+            }
+
+            if (data.type === 'UPDATE' && data.participants) {
+                const container = document.getElementById('participants-list');
+                container.innerHTML = data.participants.map(name => {
+                    const isOwner = name === ownerUsername;
+                    const badge = isOwner
+                        ? `<span class="text-sm px-2 py-1 rounded bg-green-600 text-white">Владелец</span>`
+                        : `<span class="text-sm px-2 py-1 rounded bg-gray-600 text-gray-300">Участник</span>`;
+                    return `<div class="flex items-center justify-between p-3 bg-secondary rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                                <span class="text-sm font-bold">${name[0].toUpperCase()}</span>
+                            </div>
+                            <span class="font-medium">${name}</span>
+                        </div>
+                        ${badge}
+                    </div>`;
+                }).join('');
+            }
+        });
+    });
+</script>
+</body>
+</html>

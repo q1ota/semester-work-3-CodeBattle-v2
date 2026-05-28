@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация - CodeBattle</title>
+    <link rel="stylesheet" th:href="@{/css/head.css}">
+    <meta name="description" content="Платформа для соревнований по программированию кто быстрее решит задачу">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#212121",
+                        secondary: "#333333",
+                        accent: "#6464ff"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-primary text-white font-mono tracking-wider">
+<div id="login-page" class="min-h-screen flex items-center justify-center p-4">
+    <form method="post" th:action="@{/login}" autocomplete="off" class="form w-full max-w-md">
+        <div class="control mb-8">
+            <h1 class="text-3xl text-center">Вход в аккаунт</h1>
+        </div>
+
+        <div class="control block-cube block-input mb-6">
+            <input name="username" placeholder="Логин" type="text" required class="w-full px-4 py-3 bg-transparent text-white outline-none">
+            <div class="bg-top"><div class="bg-inner"></div></div>
+            <div class="bg-right"><div class="bg-inner"></div></div>
+            <div class="bg"><div class="bg-inner"></div></div>
+        </div>
+
+        <div class="control block-cube block-input mb-6">
+            <input name="password" placeholder="Пароль" type="password" required class="w-full px-4 py-3 bg-transparent text-white outline-none">
+            <div class="bg-top"><div class="bg-inner"></div></div>
+            <div class="bg-right"><div class="bg-inner"></div></div>
+            <div class="bg"><div class="bg-inner"></div></div>
+        </div>
+
+        <button type="submit" name="action" value="entire" class="btn block-cube block-cube-hover w-full mb-4">
+            <div class="bg-top"><div class="bg-inner"></div></div>
+            <div class="bg-right"><div class="bg-inner"></div></div>
+            <div class="bg"><div class="bg-inner"></div></div>
+            <div class="text py-3">Войти</div>
+        </button>
+
+        <button type="button" onclick="window.location=/*[[@{/register}]]*/ '/register'" class="btn block-cube block-cube-hover w-full">
+            <div class="bg-top"><div class="bg-inner"></div></div>
+            <div class="bg-right"><div class="bg-inner"></div></div>
+            <div class="bg"><div class="bg-inner"></div></div>
+            <div class="text py-3">Зарегистрироваться</div>
+        </button>
+
+        <div th:if="${error}" class="mt-4 text-red-400" th:text="${error}"></div>
+        <div th:if="${param.logout}" class="mt-4 text-green-400">Вы вышли из аккаунта</div>
+    </form>
+</div>
+</body>
+</html>

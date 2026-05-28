@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора - CodeBattle</title>
+    <link rel="stylesheet" th:href="@{/css/head.css}">
+    <meta name="description" content="Платформа для соревнований по программированию кто быстрее решит задачу">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#212121",
+                        secondary: "#333333",
+                        accent: "#6464ff"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-primary text-white font-mono tracking-wider">
+<div class="min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="max-w-md w-full space-y-6">
+        <!-- Заголовок -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold mb-2">Панель администратора</h1>
+            <p class="text-lg text-gray-300">Управление платформой CodeBattle</p>
+        </div>
+
+        <button onclick="addProblem()" class="btn block-cube block-cube-hover w-full">
+            <div class="bg-top"><div class="bg-inner"></div></div>
+            <div class="bg-right"><div class="bg-inner"></div></div>
+            <div class="bg"><div class="bg-inner"></div></div>
+            <div class="text py-4 text-xl">Добавить задачу</div>
+        </button>
+
+        <button onclick="showProblems()" class="btn block-cube block-cube-hover w-full">
+            <div class="bg-top"><div class="bg-inner"></div></div>
+            <div class="bg-right"><div class="bg-inner"></div></div>
+            <div class="bg"><div class="bg-inner"></div></div>
+            <div class="text py-4 text-xl">Список задач</div>
+        </button>
+
+        <button onclick="showSessions()" class="btn block-cube block-cube-hover w-full">
+            <div class="bg-top"><div class="bg-inner"></div></div>
+            <div class="bg-right"><div class="bg-inner"></div></div>
+            <div class="bg"><div class="bg-inner"></div></div>
+            <div class="text py-4 text-xl">Список сессий</div>
+        </button>
+
+        <button onclick="showUsers()" class="btn block-cube block-cube-hover w-full">
+            <div class="bg-top"><div class="bg-inner"></div></div>
+            <div class="bg-right"><div class="bg-inner"></div></div>
+            <div class="bg"><div class="bg-inner"></div></div>
+            <div class="text py-4 text-xl">Список пользователей</div>
+        </button>
+
+        <button onclick="goToMain()" class="btn block-cube block-cube-hover w-full mt-8 border border-gray-600">
+            <div class="bg-top"><div class="bg-inner"></div></div>
+            <div class="bg-right"><div class="bg-inner"></div></div>
+            <div class="bg"><div class="bg-inner"></div></div>
+            <div class="text py-3 text-lg">На главную</div>
+        </button>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    const ctx = /*[[@{/}]]*/ '';
+
+    function addProblem()   { window.location = ctx + 'admin/tasks/new'; }
+    function showProblems() { window.location = ctx + 'admin/tasks'; }
+    function showSessions() { window.location = ctx + 'admin/sessions'; }
+    function showUsers()    { window.location = ctx + 'admin/users'; }
+    function goToMain()     { window.location = ctx + 'dashboard'; }
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: common('Список пользователей')}"></head>
+<body class="min-h-screen bg-primary text-white font-mono tracking-wider">
+<div class="min-h-screen p-6">
+    <div class="max-w-6xl mx-auto">
+
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl">Список пользователей</h1>
+            <a th:href="@{/admin}" class="btn block-cube block-cube-hover">
+                <div class="bg-top"><div class="bg-inner"></div></div>
+                <div class="bg-right"><div class="bg-inner"></div></div>
+                <div class="bg"><div class="bg-inner"></div></div>
+                <div class="text py-2 px-4">Назад</div>
+            </a>
+        </div>
+
+        <!-- Статистика -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="control block-cube block-panel p-4 text-center">
+                <div class="bg-top"><div class="bg-inner"></div></div>
+                <div class="bg-right"><div class="bg-inner"></div></div>
+                <div class="bg"><div class="bg-inner"></div></div>
+                <div class="text">
+                    <div class="text-sm text-gray-400">Всего пользователей</div>
+                    <div class="text-2xl font-bold" th:text="${#lists.size(users)}">0</div>
+                </div>
+            </div>
+            <div class="control block-cube block-panel p-4 text-center">
+                <div class="bg-top"><div class="bg-inner"></div></div>
+                <div class="bg-right"><div class="bg-inner"></div></div>
+                <div class="bg"><div class="bg-inner"></div></div>
+                <div class="text">
+                    <div class="text-sm text-gray-400">Администраторов</div>
+                    <div class="text-2xl font-bold text-blue-400" th:text="${adminCount}">0</div>
+                </div>
+            </div>
+            <div class="control block-cube block-panel p-4 text-center">
+                <div class="bg-top"><div class="bg-inner"></div></div>
+                <div class="bg-right"><div class="bg-inner"></div></div>
+                <div class="bg"><div class="bg-inner"></div></div>
+                <div class="text">
+                    <div class="text-sm text-gray-400">Средний рейтинг</div>
+                    <div class="text-2xl font-bold" th:text="${avgRating}">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Таблица -->
+        <div class="control">
+            <div class="block-cube block-panel">
+                <div class="bg-top"><div class="bg-inner"></div></div>
+                <div class="bg-right"><div class="bg-inner"></div></div>
+                <div class="bg"><div class="bg-inner"></div></div>
+                <div class="text">
+                    <table class="w-full">
+                        <thead>
+                        <tr class="border-b border-gray-600">
+                            <th class="text-left p-4">ID</th>
+                            <th class="text-left p-4">Имя пользователя</th>
+                            <th class="text-left p-4">Рейтинг</th>
+                            <th class="text-left p-4">Роли</th>
+                            <th class="text-left p-4">Дата регистрации</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="u : ${users}" class="border-b border-gray-700">
+                            <td class="p-4" th:text="${u.id}">—</td>
+                            <td class="p-4" th:text="${u.username}">—</td>
+                            <td class="p-4" th:text="${u.rating}">—</td>
+                            <td class="p-4">
+                                <span th:each="role : ${u.roles}"
+                                      th:text="${role.name}"
+                                      class="text-xs px-2 py-1 rounded bg-gray-700 mr-1">—</span>
+                            </td>
+                            <td class="p-4" th:text="${#temporals.format(u.createdAt, 'dd.MM.yyyy')}">—</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(users)}">
+                            <td colspan="5" class="p-4 text-center text-gray-400">Нет пользователей</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

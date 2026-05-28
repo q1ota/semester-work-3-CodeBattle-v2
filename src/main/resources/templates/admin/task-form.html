@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: common('Задача')}"></head>
+<body class="min-h-screen bg-primary text-white font-mono tracking-wider">
+<div class="min-h-screen p-6">
+    <div class="max-w-4xl mx-auto">
+
+        <div class="control mb-8">
+            <h1 class="text-3xl text-center"
+                th:text="${task.id != null ? 'Редактировать задачу' : 'Добавить новую задачу'}">Задача</h1>
+        </div>
+
+        <form th:action="${task.id != null ? '/admin/tasks/' + task.id + '/edit' : '/admin/tasks/new'}"
+              method="post" enctype="multipart/form-data" class="space-y-6">
+
+            <div class="control block-cube block-input">
+                <input name="title" placeholder="Название задачи" type="text" required
+                       th:value="${task.title}"
+                       class="w-full px-4 py-3 bg-transparent text-white outline-none">
+                <div class="bg-top"><div class="bg-inner"></div></div>
+                <div class="bg-right"><div class="bg-inner"></div></div>
+                <div class="bg"><div class="bg-inner"></div></div>
+            </div>
+
+            <div class="control block-cube block-input">
+                <textarea name="description" placeholder="Описание задачи" required rows="6"
+                          th:text="${task.description}"
+                          class="w-full px-4 py-3 bg-transparent text-white outline-none resize-none"></textarea>
+                <div class="bg-top"><div class="bg-inner"></div></div>
+                <div class="bg-right"><div class="bg-inner"></div></div>
+                <div class="bg"><div class="bg-inner"></div></div>
+            </div>
+
+            <div class="control">
+                <h3 class="text-xl mb-4">Сложность</h3>
+                <div class="block-cube block-input">
+                    <select name="difficulty" class="w-full px-4 py-3 bg-transparent text-white outline-none appearance-none">
+                        <option value="EASY"   th:selected="${task.difficulty?.name() == 'EASY'}">Easy</option>
+                        <option value="MEDIUM" th:selected="${task.difficulty?.name() == 'MEDIUM'}">Medium</option>
+                        <option value="HARD"   th:selected="${task.difficulty?.name() == 'HARD'}">Hard</option>
+                    </select>
+                    <div class="bg-top"><div class="bg-inner"></div></div>
+                    <div class="bg-right"><div class="bg-inner"></div></div>
+                    <div class="bg"><div class="bg-inner"></div></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="control">
+                    <h3 class="text-xl mb-4">Лимит времени (сек)</h3>
+                    <div class="block-cube block-input">
+                        <input name="timeLimit" type="number" min="1" max="30"
+                               th:value="${task.timeLimit ?: 3}"
+                               class="w-full px-4 py-3 bg-transparent text-white outline-none">
+                        <div class="bg-top"><div class="bg-inner"></div></div>
+                        <div class="bg-right"><div class="bg-inner"></div></div>
+                        <div class="bg"><div class="bg-inner"></div></div>
+                    </div>
+                </div>
+                <div class="control">
+                    <h3 class="text-xl mb-4">Лимит памяти (МБ)</h3>
+                    <div class="block-cube block-input">
+                        <input name="memoryLimit" type="number" min="16" max="1024"
+                               th:value="${task.memoryLimit ?: 256}"
+                               class="w-full px-4 py-3 bg-transparent text-white outline-none">
+                        <div class="bg-top"><div class="bg-inner"></div></div>
+                        <div class="bg-right"><div class="bg-inner"></div></div>
+                        <div class="bg"><div class="bg-inner"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Загрузка тестов JSON-файлом -->
+            <div class="control">
+                <h3 class="text-xl mb-2">Тесты (JSON-файл)</h3>
+                <p class="text-sm text-gray-400 mb-4">
+                    Формат: <code>[{"input":"1 2","expectedOutput":"3","hidden":false}, ...]</code>
+                </p>
+                <div class="block-cube block-input">
+                    <input name="testsFile" type="file" accept=".json"
+                           class="w-full px-4 py-3 bg-transparent text-white outline-none">
+                    <div class="bg-top"><div class="bg-inner"></div></div>
+                    <div class="bg-right"><div class="bg-inner"></div></div>
+                    <div class="bg"><div class="bg-inner"></div></div>
+                </div>
+            </div>
+
+            <div th:if="${error}" class="text-red-400" th:text="${error}"></div>
+
+            <div class="flex gap-4">
+                <button type="submit" class="btn block-cube block-cube-hover flex-1">
+                    <div class="bg-top"><div class="bg-inner"></div></div>
+                    <div class="bg-right"><div class="bg-inner"></div></div>
+                    <div class="bg"><div class="bg-inner"></div></div>
+                    <div class="text py-3">Сохранить задачу</div>
+                </button>
+                <a th:href="@{/admin/tasks}" class="btn block-cube block-cube-hover flex-1 block">
+                    <div class="bg-top"><div class="bg-inner"></div></div>
+                    <div class="bg-right"><div class="bg-inner"></div></div>
+                    <div class="bg"><div class="bg-inner"></div></div>
+                    <div class="text py-3 text-center">Отмена</div>
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

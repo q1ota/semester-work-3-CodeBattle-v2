@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная - CodeBattle</title>
+    <link rel="stylesheet" th:href="@{/css/head.css}">
+    <meta name="description" content="Платформа для соревнований по программированию кто быстрее решит задачу">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#212121",
+                        secondary: "#333333",
+                        accent: "#6464ff"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-primary text-white font-mono tracking-wider">
+  <div class="min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="max-w-md w-full space-y-8">
+      <!-- Заголовок -->
+      <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold mb-4">CodeBattle</h1>
+        <p class="text-gray-400">Привет, <span class="text-accent" th:text="${username}">user</span>!</p>
+      </div>
+
+      <form th:action="@{/dashboard}" method="post" class="space-y-6">
+        <button type="submit" name="action" value="create-session" class="btn block-cube block-cube-hover w-full mb-6">
+          <div class="bg-top"><div class="bg-inner"></div></div>
+          <div class="bg-right"><div class="bg-inner"></div></div>
+          <div class="bg"><div class="bg-inner"></div></div>
+          <div class="text py-4 text-xl">Создать сессию</div>
+        </button>
+
+        <button type="submit" name="action" value="join-session" class="btn block-cube block-cube-hover w-full">
+          <div class="bg-top"><div class="bg-inner"></div></div>
+          <div class="bg-right"><div class="bg-inner"></div></div>
+          <div class="bg"><div class="bg-inner"></div></div>
+          <div class="text py-4 text-xl">Присоединиться к сессии</div>
+        </button>
+      </form>
+
+      <div th:if="${isAdmin}" class="mt-2">
+        <a th:href="@{/admin}" class="btn block-cube block-cube-hover w-full block">
+          <div class="bg-top"><div class="bg-inner"></div></div>
+          <div class="bg-right"><div class="bg-inner"></div></div>
+          <div class="bg"><div class="bg-inner"></div></div>
+          <div class="text py-4 text-xl text-center">Панель администратора</div>
+        </a>
+      </div>
+
+      <!-- Лидерборд -->
+      <div class="mt-10">
+        <h2 class="text-lg text-center text-gray-400 mb-3">Топ игроков</h2>
+        <div class="space-y-2">
+          <div th:each="u, i : ${leaderboard}"
+               class="flex justify-between items-center px-4 py-2 bg-secondary rounded">
+            <span>
+              <span class="text-accent mr-2" th:text="${i.index + 1} + '.'">1.</span>
+              <span th:text="${u.username}">user</span>
+            </span>
+            <span class="text-gray-300" th:text="${u.rating} + ' pts'">1000 pts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- История матчей -->
+      <div th:if="${recentMatches != null and !recentMatches.isEmpty()}" class="mt-8">
+        <h2 class="text-lg text-center text-gray-400 mb-3">Последние матчи</h2>
+        <div class="space-y-2">
+          <div th:each="m : ${recentMatches}"
+               class="flex justify-between items-center px-4 py-2 bg-secondary rounded text-sm">
+            <span th:text="${m.task != null ? m.task.title : '—'}">Задача</span>
+            <span th:if="${m.winner != null and m.winner.username == currentUser.username}"
+                  class="text-green-400">Победа</span>
+            <span th:if="${m.winner != null and m.winner.username != currentUser.username}"
+                  class="text-red-400">Поражение</span>
+            <span th:if="${m.winner == null}" class="text-gray-400">Нет результата</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-6 text-gray-400">
+        <form th:action="@{/logout}" method="post">
+          <button type="submit" class="text-sm text-gray-500 hover:text-gray-300">Выйти</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

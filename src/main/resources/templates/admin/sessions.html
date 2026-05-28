@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: common('Сессии')}"></head>
+<body class="min-h-screen bg-primary text-white font-mono tracking-wider">
+<div class="min-h-screen p-6">
+    <div class="max-w-6xl mx-auto">
+
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl">Список сессий</h1>
+            <a th:href="@{/admin}" class="btn block-cube block-cube-hover">
+                <div class="bg-top"><div class="bg-inner"></div></div>
+                <div class="bg-right"><div class="bg-inner"></div></div>
+                <div class="bg"><div class="bg-inner"></div></div>
+                <div class="text py-2 px-4">Назад</div>
+            </a>
+        </div>
+
+        <div class="control">
+            <div class="block-cube block-panel">
+                <div class="bg-top"><div class="bg-inner"></div></div>
+                <div class="bg-right"><div class="bg-inner"></div></div>
+                <div class="bg"><div class="bg-inner"></div></div>
+                <div class="text">
+                    <table class="w-full">
+                        <thead>
+                        <tr class="border-b border-gray-600">
+                            <th class="text-left p-4">ID</th>
+                            <th class="text-left p-4">Код</th>
+                            <th class="text-left p-4">Задача</th>
+                            <th class="text-left p-4">Статус</th>
+                            <th class="text-left p-4">Создатель</th>
+                            <th class="text-left p-4">Создано</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="lobby : ${lobbies}" class="border-b border-gray-700">
+                            <td class="p-4" th:text="${lobby.id}">—</td>
+                            <td class="p-4 tracking-widest" th:text="${lobby.inviteCode}">—</td>
+                            <td class="p-4" th:text="${lobby.task != null ? lobby.task.title : '—'}">—</td>
+                            <td class="p-4">
+                                <span th:switch="${lobby.status.name()}">
+                                    <span th:case="'WAITING'" class="text-yellow-400">Ожидание</span>
+                                    <span th:case="'STARTED'" class="text-green-400">Идёт игра</span>
+                                    <span th:case="'CANCELLED'" class="text-red-400">Отменено</span>
+                                    <span th:case="*" th:text="${lobby.status}">—</span>
+                                </span>
+                            </td>
+                            <td class="p-4" th:text="${lobby.createdBy != null ? lobby.createdBy.username : '—'}">—</td>
+                            <td class="p-4" th:text="${#temporals.format(lobby.createdAt, 'dd.MM.yyyy HH:mm')}">—</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(lobbies)}">
+                            <td colspan="6" class="p-4 text-center text-gray-400">Сессий пока нет</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

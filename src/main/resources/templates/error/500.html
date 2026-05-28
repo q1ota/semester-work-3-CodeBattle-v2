@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 - CodeBattle</title>
+    <link rel="stylesheet" th:href="@{/css/head.css}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { primary: "#212121", secondary: "#333333", accent: "#6464ff" } } }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-primary text-white font-mono tracking-wider">
+<div class="min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="text-center space-y-6">
+        <div class="text-8xl font-bold text-red-500">500</div>
+        <h1 class="text-3xl">Ошибка сервера</h1>
+        <p class="text-gray-400">Что-то пошло не так. Попробуйте позже.</p>
+        <a th:href="@{/dashboard}" class="btn block-cube block-cube-hover inline-block mt-6">
+            <div class="bg-top"><div class="bg-inner"></div></div>
+            <div class="bg-right"><div class="bg-inner"></div></div>
+            <div class="bg"><div class="bg-inner"></div></div>
+            <div class="text py-3 px-8">На главную</div>
+        </a>
+    </div>
+</div>
+</body>
+</html>

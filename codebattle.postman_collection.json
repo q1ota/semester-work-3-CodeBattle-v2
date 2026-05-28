@@ -1,0 +1,145 @@
+{
+  "info": {
+    "name": "CodeBattle API",
+    "description": "REST API тесты для платформы CodeBattle",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Leaderboard — топ-10 игроков",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/leaderboard",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "leaderboard"]
+        }
+      }
+    },
+    {
+      "name": "Tasks — все задачи",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tasks"]
+        }
+      }
+    },
+    {
+      "name": "Task by ID",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tasks", "1"]
+        }
+      }
+    },
+    {
+      "name": "Task search — CriteriaBuilder (по сложности)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/search?difficulty=EASY",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tasks", "search"],
+          "query": [{ "key": "difficulty", "value": "EASY" }]
+        }
+      }
+    },
+    {
+      "name": "Task search — CriteriaBuilder (по названию и сложности)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/tasks/search?difficulty=MEDIUM&title=sum",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tasks", "search"],
+          "query": [
+            { "key": "difficulty", "value": "MEDIUM" },
+            { "key": "title", "value": "sum" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Codeforces problems — EASY (внешний API)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/codeforces/problems?difficulty=EASY",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "codeforces", "problems"],
+          "query": [{ "key": "difficulty", "value": "EASY" }]
+        }
+      }
+    },
+    {
+      "name": "Codeforces problems — HARD (внешний API)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/codeforces/problems?difficulty=HARD",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "codeforces", "problems"],
+          "query": [{ "key": "difficulty", "value": "HARD" }]
+        }
+      }
+    },
+    {
+      "name": "Run code (требуется сессия)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"matchId\": 1,\n  \"code\": \"public class Main {\\n    public static void main(String[] args) {\\n        System.out.println(\\\"Hello\\\");\\n    }\\n}\",\n  \"language\": \"JAVA\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/submissions/run",
+          "host": ["{{baseUrl}}"],
+          "path": ["submissions", "run"]
+        }
+      }
+    },
+    {
+      "name": "Submit solution (требуется сессия)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"matchId\": 1,\n  \"code\": \"import java.util.Scanner;\\npublic class Main {\\n    public static void main(String[] args) {\\n        Scanner sc = new Scanner(System.in);\\n        int a = sc.nextInt(), b = sc.nextInt();\\n        System.out.println(a + b);\\n    }\\n}\",\n  \"language\": \"JAVA\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/submissions/submit",
+          "host": ["{{baseUrl}}"],
+          "path": ["submissions", "submit"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
