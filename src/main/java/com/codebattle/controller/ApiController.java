@@ -115,11 +115,12 @@ public class ApiController {
         );
     }
 
+    // на будущее?
     @GetMapping("/codeforces/problems")
     @Operation(
         summary = "Задачи с Codeforces по сложности",
         description = "Получает 5 случайных задач с Codeforces (platform.codeforces.com) "
-            + "для данного уровня сложности. Используется в adminке как подсказка при создании задачи. "
+            + "для данного уровня сложности. Используется в admin-ке как подсказка при создании задачи. "
             + "EASY=800-1200, MEDIUM=1300-1800, HARD=1900+. Данные кешируются на 1 час.",
         responses = {
             @ApiResponse(responseCode = "200", description = "Список задач с именем, рейтингом и ссылкой")

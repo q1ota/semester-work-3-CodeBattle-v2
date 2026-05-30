@@ -27,6 +27,7 @@ public class SubmissionService {
     private final MatchParticipantRepository matchParticipantRepo;
     private final MatchRepository matchRepo;
     private final UserRepository userRepo;
+    private final LobbyRepository lobbyRepo;
     private final SimpMessagingTemplate messaging;
     private final DockerCodeRunner runner;
 
@@ -151,6 +152,7 @@ public class SubmissionService {
             matchRepo.save(match);
             if (match.getLobby() != null) {
                 match.getLobby().setStatus(LobbyStatus.CANCELLED);
+                lobbyRepo.save(match.getLobby());
             }
             messaging.convertAndSend("/topic/match/" + matchId, Map.of(
                 "type", "FINISHED",

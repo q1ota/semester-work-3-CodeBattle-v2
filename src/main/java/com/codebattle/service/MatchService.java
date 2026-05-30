@@ -76,7 +76,10 @@ public class MatchService {
             match.setStatus(MatchStatus.CANCELLED);
             match.setEndedAt(LocalDateTime.now());
             matchRepo.save(match);
-            if (match.getLobby() != null) match.getLobby().setStatus(LobbyStatus.CANCELLED);
+            if (match.getLobby() != null) {
+                match.getLobby().setStatus(LobbyStatus.CANCELLED);
+                lobbyRepo.save(match.getLobby());
+            }
             messaging.convertAndSend("/topic/match/" + matchId, Map.of("type", "FINISHED", "matchId", matchId));
         }
     }
@@ -88,7 +91,10 @@ public class MatchService {
         match.setStatus(MatchStatus.FINISHED);
         match.setEndedAt(LocalDateTime.now());
         matchRepo.save(match);
-        if (match.getLobby() != null) match.getLobby().setStatus(LobbyStatus.CANCELLED);
+        if (match.getLobby() != null) {
+            match.getLobby().setStatus(LobbyStatus.CANCELLED);
+            lobbyRepo.save(match.getLobby());
+        }
 
         messaging.convertAndSend("/topic/match/" + matchId, Map.of("type", "FINISHED", "matchId", matchId));
     }
