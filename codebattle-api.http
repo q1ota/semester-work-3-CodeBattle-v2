@@ -31,13 +31,13 @@ Accept: application/json
 
 ###
 
-### 6. Предложения задач с Codeforces (EASY ~800-1200 рейтинга)
+### 6. Предложения задач с Codeforces (EASY примерно 800-1200 рейтинга)
 GET http://localhost:8080/api/codeforces/problems?difficulty=EASY
 Accept: application/json
 
 ###
 
-### 7. Предложения задач с Codeforces (HARD ~1900+ рейтинга)
+### 7. Предложения задач с Codeforces (HARD примерн 1900+ рейтинга)
 GET http://localhost:8080/api/codeforces/problems?difficulty=HARD
 Accept: application/json
 
